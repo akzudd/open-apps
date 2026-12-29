@@ -20,6 +20,10 @@ scoop uninstall jq
 
 若启用了文件夹接管、开机启动或实时搜索服务，请先在 Arke 设置中关闭，再退出并执行 `scoop uninstall arke`。Scoop 不会撤销这些[系统集成](https://github.com/Koimsurai/Arke/blob/main/docs/system-changes.md)，也不会删除 `%APPDATA%\Arke` 中的设置和 `%LOCALAPPDATA%\Arke` 中的索引、日志等数据。
 
+## Testrix API 客户端
+
+使用 `scoop install open-apps/testrix` 安装 x64 独立版。应用默认将配置和工作区保存在 `~/.testrix`；卸载 Scoop 应用不会删除这些数据。使用内置代理拦截功能时，请留意该功能会涉及系统代理设置。
+
 ## 青简输入法
 
 [青简](https://github.com/qingjian-team/qingjian) 由 Scoop 解包到全局应用目录，不运行官方安装向导。输入法仍需向 Windows 注册 64 位和 32 位文本服务（TSF），不是免注册的便携应用。

@@ -1,0 +1,30 @@
+{
+    "version": "1.7.1",
+    "description": "Native YAML-first API client and HTTP workbench",
+    "homepage": "https://github.com/antipro/Testrix",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/antipro/Testrix/releases/download/v1.7.1/Testrix-1.7.1-windows-x86_64.exe#/testrix.exe",
+            "hash": "bccfcff61c11faf3fdbabe6958e3e88ccfc3084762651b914d015bbdfea2d532"
+        }
+    },
+    "bin": "testrix.exe",
+    "shortcuts": [
+        [
+            "testrix.exe",
+            "Testrix"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/antipro/Testrix/releases/download/v$version/Testrix-$version-windows-x86_64.exe#/testrix.exe",
+                "hash": {
+                    "url": "https://github.com/antipro/Testrix/releases/download/v$version/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}
