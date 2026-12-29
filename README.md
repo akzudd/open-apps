@@ -1,0 +1,49 @@
+# open-apps
+
+个人 [Scoop](https://scoop.sh/) Bucket，收录自用的命令行工具和图形应用。
+
+## 使用
+
+```powershell
+scoop bucket add open-apps https://github.com/akzudd/open-apps
+scoop install open-apps/jq
+scoop update
+scoop update jq
+scoop uninstall jq
+```
+
+`jq` 清单改自 [Scoop Main](https://github.com/ScoopInstaller/Main/blob/master/bucket/jq.json)。安装时指定 `open-apps/` 可避免选中其他 Bucket 的同名清单，不会创建独立的同名安装。
+
+## 青简输入法
+
+[青简](https://github.com/qingjian-team/qingjian) 由 Scoop 解包到全局应用目录，不运行官方安装向导。输入法仍需向 Windows 注册 64 位和 32 位文本服务（TSF），不是免注册的便携应用。
+
+请先卸载已有的官方安装版，确认 Scoop 全局目录仅管理员可写，再用**管理员 64 位 PowerShell** 执行：
+
+```powershell
+scoop install -g open-apps/qingjian
+scoop update -g qingjian
+scoop uninstall -g qingjian
+```
+
+**更新或卸载前**，先用 `Win + Space` 切换到其他输入法，退出青简 Server、设置和剪贴板程序。若 Scoop 提示应用仍在运行并跳过操作，可用 `Get-Process qingjian*` 检查，退出相关进程后再重试。
+
+升级时若新版注册失败，清单会尝试恢复旧版注册。请先保留旧版本目录，不要执行 `scoop cleanup`。若看到 `Qingjian rollback failed`，请记录报错中的 DLL 路径和错误码，排除文件缺失或权限问题后再重试。
+
+同版本强制更新时，Scoop 会将原目录移到 `_<版本>.old` 或带编号的备份目录。若旧清单没有标记且存在多个备份，注册失败时不会猜测使用哪个目录。请确认本次备份后，在管理员 64 位 PowerShell 中进入该目录，用 `System32\regsvr32.exe` 注册 `qingjian_tsf-<版本>.dll`，用 `SysWOW64\regsvr32.exe` 注册 `qingjian_tsf-<版本>-x86.dll`（两个工具均位于 Windows 目录下）。恢复注册不会重建 Scoop 的 `current` 链接；重新安装成功前请保留备份。
+
+安装或更新后请注销并重新登录，再用 `Win + Space` 切换。开始菜单提供「青简设置」和「青简 Server」，不额外添加开机启动项。卸载时会注销文本服务，保留用户数据。若旧版 DLL 仍被应用占用，请重启后再清理旧版本。
+
+## 维护
+
+每个应用对应一个 `bucket/<应用名>.json`。按 [Scoop 清单规范](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests) 填写下载地址和 SHA256；支持自动更新的应用还需配置 `checkver` 和 `autoupdate`。
+
+在仓库根目录用 PowerShell 运行：
+
+```powershell
+./bin/checkver.ps1             # 检查全部应用
+./bin/checkver.ps1 jq -Update  # 有新版时更新 jq 清单
+./bin/formatjson.ps1           # 格式化全部清单
+```
+
+GitHub Actions 在推送和拉取请求时按 Scoop Schema 校验清单。Excavator 每天北京时间 11:20 检查新版并自动提交清单更新，也可手动触发。自动提交需要允许工作流写入默认分支，不会直接升级本机软件。

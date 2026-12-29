@@ -1,0 +1,147 @@
+{
+    "version": "0.4.2",
+    "description": "青简输入法，支持拼音、双拼和五笔，在本机完成整句输入、纠错和学习。",
+    "homepage": "https://qingjian.app",
+    "license": "GPL-3.0",
+    "notes": "Global install only (scoop install -g open-apps/qingjian). Sign out and back in after installing or updating, then switch with Win+Space.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/qingjian-team/qingjian/releases/download/v0.4.2/qingjian-0.4.2-windows-x86_64-setup.exe",
+            "hash": "23aa09997d9f7b633a1426c63dea016074d7ae1e8f5a04c88aabe979d23d038e"
+        }
+    },
+    "innosetup": true,
+    "pre_install": [
+        "if (!$global -or ![Environment]::Is64BitProcess) { throw 'Run scoop install -g open-apps/qingjian in elevated 64-bit PowerShell.' }",
+        "if (Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A7E3C1F2-5B94-4D6A-9C0E-2F8B1D3A6E70}_is1') { throw 'Uninstall the standalone Qingjian installation first.' }",
+        "foreach ($file in \"qingjian_tsf-$version.dll\", \"qingjian_tsf-$version-x86.dll\", 'qingjian-server.exe', 'qingjian-settings.exe', 'data\\generated\\dict.qj') {",
+        "    if (!(Test-Path -LiteralPath \"$dir\\$file\" -PathType Leaf)) { throw \"Missing Qingjian file: $file\" }",
+        "}",
+        "$rights = [Security.AccessControl.FileSystemRights]'Write, Delete, DeleteSubdirectoriesAndFiles, ChangePermissions, TakeOwnership'",
+        "foreach ($folder in $globaldir, \"$globaldir\\apps\", (Split-Path $dir), $dir) {",
+        "    $acl = Get-Acl -LiteralPath $folder -ErrorAction Stop",
+        "    foreach ($rule in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) {",
+        "        if ($rule.AccessControlType -eq 'Allow' -and $rule.IdentityReference.Value -in 'S-1-1-0','S-1-5-11','S-1-5-32-545' -and ($rule.FileSystemRights -band $rights)) {",
+        "            throw \"Unsafe global Scoop directory: $folder is writable by ordinary users.\"",
+        "        }",
+        "    }",
+        "}",
+        "& \"$env:SystemRoot\\System32\\icacls.exe\" $dir /grant '*S-1-15-2-1:(OI)(CI)RX' /T /Q",
+        "if ($LASTEXITCODE) { throw 'Cannot grant AppContainer read access.' }"
+    ],
+    "installer": {
+        "script": [
+            "$components = [ordered]@{ System32 = ''; SysWOW64 = '-x86' }",
+            "function Invoke-Tsf($arch, $folder, $release, [switch]$unregister) {",
+            "    $dll = \"$folder\\qingjian_tsf-$release$($components[$arch]).dll\"",
+            "    $options = if ($unregister) { '/u /s' } else { '/s' }",
+            "    $result = Start-Process \"$env:SystemRoot\\$arch\\regsvr32.exe\" -ArgumentList $options, ('\"{0}\"' -f $dll) -Wait -PassThru -ErrorAction Stop",
+            "    if ($result.ExitCode) { throw \"regsvr32 $options failed for $dll ($($result.ExitCode))\" }",
+            "}",
+            "# Scoop unlinks current before installing the replacement, but retains the old version folder.",
+            "$previous = $null",
+            "$isUpdate = (Get-PSCallStack).ScriptName -match '[\\\\/]scoop-update\\.ps1$'",
+            "if ($isUpdate) {",
+            "    if ($old_version -notmatch '^\\d+(\\.\\d+)+$') { throw 'Cannot determine previous Qingjian version.' }",
+            "    $parent = Split-Path $dir",
+            "    $previous = Join-Path $parent $old_version",
+            "    if ($old_version -eq $version) {",
+            "        $pattern = '^_' + [regex]::Escape($version) + '\\.old(?:\\(\\d+\\))?$'",
+            "        $backups = @(Get-ChildItem -LiteralPath $parent -Directory -Force -ErrorAction Stop | Where-Object {",
+            "            $_.Name -match $pattern -and !($_.Attributes -band [IO.FileAttributes]::ReparsePoint)",
+            "        })",
+            "        # Older manifests did not stamp the marker. Only accept an unambiguous backup.",
+            "        if ($backups.Count -gt 1) {",
+            "            $stamp = (Get-Process -Id $PID).StartTime.Ticks.ToString()",
+            "            $backups = @($backups | Where-Object {",
+            "                (Get-Content -LiteralPath \"$($_.FullName)\\.registered\" -ErrorAction SilentlyContinue) -eq $stamp",
+            "            })",
+            "        }",
+            "        $previous = if ($backups.Count -eq 1) { $backups[0].FullName }",
+            "    }",
+            "    if ($previous) {",
+            "        foreach ($suffix in $components.Values) {",
+            "            if (!(Test-Path -LiteralPath \"$previous\\qingjian_tsf-$old_version$suffix.dll\" -PathType Leaf)) { throw 'Missing Qingjian rollback DLL.' }",
+            "        }",
+            "    }",
+            "}",
+            "$attempted = @()",
+            "try {",
+            "    foreach ($arch in $components.Keys) {",
+            "        $attempted += $arch",
+            "        Invoke-Tsf $arch $dir $version",
+            "    }",
+            "    New-Item -Path \"$dir\\.registered\" -ItemType File -Force -ErrorAction Stop | Out-Null",
+            "} catch {",
+            "    $failure = $_",
+            "    if (!$previous -and $isUpdate) {",
+            "        Write-Warning \"Qingjian rollback failed: cannot identify the backup in $parent. Restore both TSF DLL registrations manually.\"",
+            "        throw $failure",
+            "    }",
+            "    # Both releases share a CLSID. Restore in place rather than unregistering it.",
+            "    $rollback = @($attempted)",
+            "    if (!$previous) {",
+            "        [array]::Reverse($rollback)",
+            "    } elseif ($old_version -eq $version) {",
+            "        # Scoop moved both DLLs, including any not yet registered.",
+            "        $rollback = @($components.Keys)",
+            "    }",
+            "    foreach ($arch in $rollback) {",
+            "        try {",
+            "            if ($previous) { Invoke-Tsf $arch $previous $old_version }",
+            "            else { Invoke-Tsf $arch $dir $version -Unregister }",
+            "        } catch { Write-Warning \"Qingjian rollback failed: $_\" }",
+            "    }",
+            "    throw $failure",
+            "}"
+        ]
+    },
+    "shortcuts": [
+        [
+            "qingjian-settings.exe",
+            "青简设置",
+            "",
+            "qingjian.ico"
+        ],
+        [
+            "qingjian-server.exe",
+            "青简 Server",
+            "",
+            "qingjian.ico"
+        ]
+    ],
+    "uninstaller": {
+        "script": [
+            "if (!(Test-Path -LiteralPath \"$dir\\.registered\")) { return }",
+            "if (![Environment]::Is64BitProcess) { throw 'Use elevated 64-bit PowerShell.' }",
+            "if ((Get-PSCallStack).ScriptName -match '[\\\\/]scoop-update\\.ps1$') {",
+            "    # The marker moves with the old installation, even when Scoop reuses a backup number.",
+            "    if ($old_version -eq $version) {",
+            "        Set-Content -LiteralPath \"$dir\\.registered\" -Value (Get-Process -Id $PID).StartTime.Ticks -ErrorAction Stop",
+            "    }",
+            "    return",
+            "}",
+            "$components = [ordered]@{ System32 = ''; SysWOW64 = '-x86' }",
+            "$order = @($components.Keys)",
+            "[array]::Reverse($order)",
+            "foreach ($arch in $order) {",
+            "    $dll = \"$dir\\qingjian_tsf-$version$($components[$arch]).dll\"",
+            "    $result = Start-Process \"$env:SystemRoot\\$arch\\regsvr32.exe\" -ArgumentList '/u', '/s', ('\"{0}\"' -f $dll) -Wait -PassThru -ErrorAction Stop",
+            "    if ($result.ExitCode) { throw \"Qingjian unregistration failed: $arch ($($result.ExitCode))\" }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/qingjian-team/qingjian"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/qingjian-team/qingjian/releases/download/v$version/qingjian-$version-windows-x86_64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}

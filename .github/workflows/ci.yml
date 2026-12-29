@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checkout Scoop schema
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ScoopInstaller/Scoop
+          path: scoop_core
+          sparse-checkout: schema.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Validate manifests against Scoop schema
+        shell: pwsh
+        run: |
+          Get-ChildItem ./bucket/*.json -File | ForEach-Object {
+              Write-Host "Checking $($_.Name)"
+              if (-not (Test-Json -LiteralPath $_.FullName -SchemaFile ./scoop_core/schema.json)) {
+                  throw "Invalid manifest: $($_.Name)"
+              }
+          }
