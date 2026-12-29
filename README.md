@@ -44,7 +44,9 @@ scoop uninstall -g qingjian
 
 同版本强制更新时，Scoop 会将原目录移到 `_<版本>.old` 或带编号的备份目录。若旧清单没有标记且存在多个备份，注册失败时不会猜测使用哪个目录。请确认本次备份后，在管理员 64 位 PowerShell 中进入该目录，用 `System32\regsvr32.exe` 注册 `qingjian_tsf-<版本>.dll`，用 `SysWOW64\regsvr32.exe` 注册 `qingjian_tsf-<版本>-x86.dll`（两个工具均位于 Windows 目录下）。恢复注册不会重建 Scoop 的 `current` 链接；重新安装成功前请保留备份。
 
-安装或更新后请注销并重新登录，再用 `Win + Space` 切换。开始菜单提供「青简设置」和「青简 Server」，不额外添加开机启动项。卸载时会注销文本服务，保留用户数据。若旧版 DLL 仍被应用占用，请重启后再清理旧版本。
+安装或更新后请注销并重新登录，再用 `Win + Space` 切换。开始菜单提供「青简设置」和「青简 Server」，不额外添加开机启动项。卸载时会注销文本服务。若旧版 DLL 仍被应用占用，请重启后再清理旧版本。
+
+青简按 Windows 账户保存数据：`%APPDATA%\Qingjian` 存放配置、学习数据和自定义词库，`%LOCALAPPDATA%\Qingjian` 存放剪贴板历史、下载的词库和模型、缓存及日志。安装目录中的 `data` 是随版本更新的资源，不用于保存个人数据。Scoop 不迁移这两个用户目录，即使使用 `--purge` 卸载也会保留它们。
 
 ## 维护
 

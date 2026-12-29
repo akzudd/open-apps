@@ -3,7 +3,10 @@
     "description": "青简输入法，支持拼音、双拼和五笔，在本机完成整句输入、纠错和学习。",
     "homepage": "https://qingjian.app",
     "license": "GPL-3.0",
-    "notes": "Global install only (scoop install -g open-apps/qingjian). Sign out and back in after installing or updating, then switch with Win+Space.",
+    "notes": [
+        "Global install only (scoop install -g open-apps/qingjian). Sign out and back in after installing or updating, then switch with Win+Space.",
+        "Per-user data in %APPDATA%\\Qingjian and %LOCALAPPDATA%\\Qingjian is retained even when uninstalling with --purge."
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/qingjian-team/qingjian/releases/download/v0.4.2/qingjian-0.4.2-windows-x86_64-setup.exe",
