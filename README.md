@@ -14,6 +14,12 @@ scoop uninstall jq
 
 `jq` 清单改自 [Scoop Main](https://github.com/ScoopInstaller/Main/blob/master/bucket/jq.json)。安装时指定 `open-apps/` 可避免选中其他 Bucket 的同名清单，不会创建独立的同名安装。
 
+## Arke 文件管理器
+
+使用 `scoop install open-apps/arke` 安装 x64 或 ARM64 单文件版，支持 Windows 10 1809、Windows Server 2019 及更高版本。退出 Arke 后用 `scoop update arke` 更新。
+
+若启用了文件夹接管、开机启动或实时搜索服务，请先在 Arke 设置中关闭，再退出并执行 `scoop uninstall arke`。Scoop 不会撤销这些[系统集成](https://github.com/Koimsurai/Arke/blob/main/docs/system-changes.md)，也不会删除 `%APPDATA%\Arke` 中的设置和 `%LOCALAPPDATA%\Arke` 中的索引、日志等数据。
+
 ## 青简输入法
 
 [青简](https://github.com/qingjian-team/qingjian) 由 Scoop 解包到全局应用目录，不运行官方安装向导。输入法仍需向 Windows 注册 64 位和 32 位文本服务（TSF），不是免注册的便携应用。
