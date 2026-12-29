@@ -18,7 +18,9 @@ scoop uninstall jq
 
 使用 `scoop install open-apps/arke` 安装 x64 或 ARM64 单文件版，支持 Windows 10 1809、Windows Server 2019 及更高版本。退出 Arke 后用 `scoop update arke` 更新。
 
-若启用了文件夹接管、开机启动或实时搜索服务，请先在 Arke 设置中关闭，再退出并执行 `scoop uninstall arke`。Scoop 不会撤销这些[系统集成](https://github.com/Koimsurai/Arke/blob/main/docs/system-changes.md)，也不会删除 `%APPDATA%\Arke` 中的设置和 `%LOCALAPPDATA%\Arke` 中的索引、日志等数据。
+Scoop 在 `arke.exe` 旁创建 `data` 目录，启用 Arke 原生便携模式。设置、索引和日志保存在 `persist\arke\data`（相对于 Scoop 根目录）。更新和普通卸载会保留这些数据，`scoop uninstall -p arke` 会将其删除。便携模式不支持文件夹接管、开机启动和安装实时搜索服务。
+
+从旧清单切换时，先在原版 Arke 中关闭已启用的[系统集成](https://github.com/Koimsurai/Arke/blob/main/docs/system-changes.md)，再退出程序。运行 `scoop update` 刷新清单；若版本号未变，执行 `scoop update -f arke`。原有 AppData 数据不会自动迁移或删除。若要沿用旧设置，在首次启动前将 `%APPDATA%\Arke\settings.json` 复制到 `$(scoop prefix arke)\data\`，不要覆盖已有设置。
 
 ## Testrix API 客户端
 
