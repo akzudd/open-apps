@@ -38,6 +38,14 @@ Scoop 在 `arke.exe` 旁创建 `data` 目录，启用 Arke 原生便携模式。
 
 更新或卸载前请从托盘退出 EcoPaste；卸载前先关闭已启用的开机启动和管理员启动。普通卸载移除环境变量，保留配置和剪贴板历史；`scoop uninstall -p ecopaste` 会删除上述 `persist` 目录中的数据。
 
+## Argus 任务管理器
+
+使用 `scoop install open-apps/argus` 安装 x64 或 ARM64 免安装版，需要 Windows 10 22H2 或更高版本及 DirectX 11 支持。设置保存在 `%APPDATA%\dev.argus.taskmanager`，历史记录默认保存在 `%LOCALAPPDATA%\dev.argus.taskmanager\history`。这些数据与官方安装版共用，Scoop 卸载后保留。
+
+**不要在用户可写的 Scoop 目录中启用特权服务**，需要该服务时请使用官方安装版。更新或卸载前请退出 Argus。若需清理特权服务、任务管理器替换、管理员运行或开机自启，请在退出前确认这些组件由当前 Scoop 副本启用，且其他账户或安装版不再使用，再到「设置 → 权限」中选择「清理系统组件」。清理前两项会影响所有账户和安装版，归属不明或仍在共用时请勿执行清理。要保留数据，请勿勾选删除应用数据。
+
+若误删程序后无法打开系统任务管理器，可运行 `C:\Program Files\Argus Privileged\argus-taskmgr-recover.exe` 恢复，详见[上游卸载说明](https://github.com/Ray-lea/Argus/blob/main/docs/start/install.md)。
+
 ## 青简输入法
 
 [青简](https://github.com/qingjian-team/qingjian) 由 Scoop 解包到全局应用目录，不运行官方安装向导。输入法仍需向 Windows 注册 64 位和 32 位文本服务（TSF），不是免注册的便携应用。
