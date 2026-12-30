@@ -1,0 +1,47 @@
+{
+    "version": "2.4.1",
+    "description": "Clipboard manager for text, images, files and folders",
+    "homepage": "https://github.com/ayangweb/EcoPaste",
+    "license": "Apache-2.0",
+    "notes": "ECOPASTE_HOME points to $persist_dir. Existing AppData history is not migrated. Disable autostart before uninstalling.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ayangweb/EcoPaste/releases/download/v2.4.1/ecopaste-2.4.1-windows-x64.exe#/EcoPaste.exe",
+            "hash": "67a7590290a1584ea392f4bf923104988c73d011b59490455febf8765f32078c"
+        },
+        "arm64": {
+            "url": "https://github.com/ayangweb/EcoPaste/releases/download/v2.4.1/ecopaste-2.4.1-windows-arm64.exe#/EcoPaste.exe",
+            "hash": "b9c805be377118fa7739362edaa7c40a3c5d0127dd7aeb858c8b49ba418e4412"
+        }
+    },
+    "pre_install": [
+        "if ($global) { throw 'Install EcoPaste per user to keep clipboard history private.' }",
+        "$userHome = [Environment]::GetEnvironmentVariable('ECOPASTE_HOME', 'User')",
+        "if (($userHome -and $userHome -ne $persist_dir) -or ($env:ECOPASTE_HOME -and $env:ECOPASTE_HOME -ne $persist_dir)) {",
+        "    throw 'ECOPASTE_HOME is already set. Back up your data and unset it before installing.'",
+        "}"
+    ],
+    "env_set": {
+        "ECOPASTE_HOME": "$persist_dir"
+    },
+    "shortcuts": [
+        [
+            "EcoPaste.exe",
+            "EcoPaste"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ayangweb/EcoPaste/releases/download/v$version/ecopaste-$version-windows-x64.exe#/EcoPaste.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/ayangweb/EcoPaste/releases/download/v$version/ecopaste-$version-windows-arm64.exe#/EcoPaste.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}

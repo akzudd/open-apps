@@ -26,6 +26,18 @@ Scoop 在 `arke.exe` 旁创建 `data` 目录，启用 Arke 原生便携模式。
 
 使用 `scoop install open-apps/testrix` 安装 x64 独立版。应用默认将配置和工作区保存在 `~/.testrix`；卸载 Scoop 应用不会删除这些数据。使用内置代理拦截功能时，请留意该功能会涉及系统代理设置。
 
+## Roomy 磁盘清理工具
+
+使用 `scoop install open-apps/roomy` 安装 x64 单文件版，需要 Windows 10 2004 或更高版本。设置保存在 `%LOCALAPPDATA%\Roomy`，卸载后保留。更新或卸载前请从托盘退出 Roomy；若启用了开机启动，卸载前先关闭该选项。
+
+## EcoPaste 剪贴板管理器
+
+使用 `scoop install open-apps/ecopaste` 按用户安装 x64 或 ARM64 单文件版。上游的 [Scoop-EcoPaste](https://github.com/ayangweb/Scoop-EcoPaste) 也提供同名清单，两者不能作为独立安装共存。
+
+本清单将用户环境变量 `ECOPASTE_HOME` 设为 Scoop 根目录下的 `persist\ecopaste`，也会影响该用户启动的其他 EcoPaste 副本。原有 `%LOCALAPPDATA%\com.ayangweb.eco-paste` 数据不会自动迁移。若已使用 EcoPaste，请先备份数据并确认环境变量没有指向其他目录。
+
+更新或卸载前请从托盘退出 EcoPaste；卸载前先关闭已启用的开机启动和管理员启动。普通卸载移除环境变量，保留配置和剪贴板历史；`scoop uninstall -p ecopaste` 会删除上述 `persist` 目录中的数据。
+
 ## 青简输入法
 
 [青简](https://github.com/qingjian-team/qingjian) 由 Scoop 解包到全局应用目录，不运行官方安装向导。输入法仍需向 Windows 注册 64 位和 32 位文本服务（TSF），不是免注册的便携应用。
