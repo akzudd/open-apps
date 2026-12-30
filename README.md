@@ -46,6 +46,12 @@ Scoop 在 `arke.exe` 旁创建 `data` 目录，启用 Arke 原生便携模式。
 
 若误删程序后无法打开系统任务管理器，可运行 `C:\Program Files\Argus Privileged\argus-taskmgr-recover.exe` 恢复，详见[上游卸载说明](https://github.com/Ray-lea/Argus/blob/main/docs/start/install.md)。
 
+## GiliGili 哔哩哔哩客户端
+
+使用 `scoop install open-apps/giligili` 安装 x64 或 ARM64 版。Scoop 直接解包，不运行官方安装向导。更新前请退出 GiliGili，使用 `scoop update giligili` 更新。
+
+配置保存在 `%APPDATA%\giligili`，本地数据和缓存保存在 `%LOCALAPPDATA%\giligili`。这些目录与官方独立安装版共用，卸载后保留。
+
 ## 青简输入法
 
 [青简](https://github.com/qingjian-team/qingjian) 由 Scoop 解包到全局应用目录，不运行官方安装向导。输入法仍需向 Windows 注册 64 位和 32 位文本服务（TSF），不是免注册的便携应用。
