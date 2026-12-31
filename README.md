@@ -14,6 +14,12 @@ scoop uninstall jq
 
 `jq` 清单改自 [Scoop Main](https://github.com/ScoopInstaller/Main/blob/master/bucket/jq.json)。安装时指定 `open-apps/` 可避免选中其他 Bucket 的同名清单，不会创建独立的同名安装。
 
+## GridCraft 电子表格
+
+使用 `scoop install open-apps/gridcraft` 安装 x64 或 ARM64 便携版，从开始菜单启动 GridCraft，或在终端使用 `gridcraft-cli`。清单改自 [Scoop Extras](https://github.com/ScoopInstaller/Extras/blob/master/bucket/gridcraft.json)，两者不能作为独立安装共存。
+
+设置和日志保存在 `%APPDATA%\GridCraft`，卸载后保留。请退出应用后用 `scoop update gridcraft` 更新，不要使用应用内更新。
+
 ## Arke 文件管理器
 
 使用 `scoop install open-apps/arke` 安装 x64 或 ARM64 单文件版，支持 Windows 10 1809、Windows Server 2019 及更高版本。退出 Arke 后用 `scoop update arke` 更新。
