@@ -14,6 +14,12 @@ scoop uninstall jq
 
 `jq` 清单改自 [Scoop Main](https://github.com/ScoopInstaller/Main/blob/master/bucket/jq.json)。安装时指定 `open-apps/` 可避免选中其他 Bucket 的同名清单，不会创建独立的同名安装。
 
+## ZPad 文本编辑器
+
+使用 `scoop install open-apps/zpad` 安装 x64 便携版，从开始菜单启动 ZPad，或在终端使用 `zpad`。更新前请退出应用，使用 `scoop update zpad`，不要使用应用内更新。
+
+设置、会话和草稿默认保存在 Scoop 根目录下的 `persist\zpad\zpad-data`，更新和普通卸载后保留。若已设置 `ZPAD_DATA_DIR`，ZPad 会优先使用该目录。
+
 ## GridCraft 电子表格
 
 使用 `scoop install open-apps/gridcraft` 安装 x64 或 ARM64 便携版，从开始菜单启动 GridCraft，或在终端使用 `gridcraft-cli`。清单改自 [Scoop Extras](https://github.com/ScoopInstaller/Extras/blob/master/bucket/gridcraft.json)，两者不能作为独立安装共存。

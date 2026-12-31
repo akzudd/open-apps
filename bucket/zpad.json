@@ -1,0 +1,28 @@
+{
+    "version": "0.9.1",
+    "description": "Lightweight native text editor with a project tree and split views",
+    "homepage": "https://github.com/helloxz/zpad",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/helloxz/zpad/releases/download/v0.9.1/zpad-0.9.1-windows-amd64-portable.zip",
+            "hash": "2903181bcc3d04fdb1a99aa2897a40b733dad40d680baf292f673da89d63284d"
+        }
+    },
+    "bin": "ZPad.exe",
+    "shortcuts": [
+        [
+            "ZPad.exe",
+            "ZPad"
+        ]
+    ],
+    "persist": "zpad-data",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/helloxz/zpad/releases/download/v$version/zpad-$version-windows-amd64-portable.zip"
+            }
+        }
+    }
+}
