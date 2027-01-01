@@ -1,13 +1,13 @@
 {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "description": "Disk space analyzer and cleaner for Windows",
     "homepage": "https://github.com/krezio/roomy",
     "license": "MIT",
     "notes": "Requires Windows 10 version 2004 or later. Settings in %LOCALAPPDATA%\\Roomy survive uninstall. Disable autostart before uninstalling.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/krezio/roomy/releases/download/v0.1.9/Roomy-portable.exe#/Roomy.exe",
-            "hash": "24231b3114cfd66eff65cfaeb7a68e40cd64c4ec73316a84a18c2fb047f8ea17"
+            "url": "https://github.com/krezio/roomy/releases/download/v0.1.10/Roomy-portable.exe#/Roomy.exe",
+            "hash": "6f88c212755d7fe4bf26167e6e2f962e16f5dafc8eb103b621054e7bed496eb2"
         }
     },
     "shortcuts": [
