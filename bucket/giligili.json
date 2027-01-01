@@ -1,17 +1,17 @@
 {
-    "version": "0.1.25",
+    "version": "0.2.0",
     "description": "Third-party Bilibili desktop client built with Rust and GPUI",
     "homepage": "https://github.com/mengdehong/GiliGili",
     "license": "MIT",
     "notes": "Exit GiliGili before updating with Scoop. Settings in %APPDATA%\\giligili and local data in %LOCALAPPDATA%\\giligili survive uninstall.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mengdehong/GiliGili/releases/download/v0.1.25/giligili-windows-x64.exe",
-            "hash": "9d8e627567429b06c7c715f77acfbbdcaeb7d3e7e20a2c26568d2e4fdba1b5de"
+            "url": "https://github.com/mengdehong/GiliGili/releases/download/v0.2.0/giligili-windows-x64.exe",
+            "hash": "b4c33c1ca4cd85e08fd442e6a54409c0cec31a7bbd4dc420f24c0439fcc0e99b"
         },
         "arm64": {
-            "url": "https://github.com/mengdehong/GiliGili/releases/download/v0.1.25/giligili-windows-arm64.exe",
-            "hash": "40597804281fc2eb1b737c8f7433ad8af5366fcdf27eb0e0fc35f53c35d5df92"
+            "url": "https://github.com/mengdehong/GiliGili/releases/download/v0.2.0/giligili-windows-arm64.exe",
+            "hash": "d03a2d3df5f22a5960fd86149b045b394f9c48fab0d552880e01031839a29b40"
         }
     },
     "innosetup": true,
